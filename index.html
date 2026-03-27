@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Producción de Tornillos</title>
+</head>
+<body>
+
+<h2>Calcular eficiencia de líneas</h2>
+
+<h3>Línea A</h3>
+Trabajadores: <input type="number" id="tra"><br>
+Horas: <input type="number" id="hrs"><br>
+Tornillos: <input type="number" id="tor"><br>
+
+<h3>Línea B</h3>
+Trabajadores: <input type="number" id="trB"><br>
+Horas: <input type="number" id="hrsB"><br>
+Tornillos: <input type="number" id="torB"><br>
+
+<h3>Línea C</h3>
+Trabajadores: <input type="number" id="trC"><br>
+Horas: <input type="number" id="hrsC"><br>
+Tornillos: <input type="number" id="torC"><br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+function validar(num) {
+    return !isNaN(num) && num > 0;
+}
+
+function calcular() {
+
+    let tra = parseFloat(document.getElementById("tra").value);
+    let hrs = parseFloat(document.getElementById("hrs").value);
+    let tor = parseFloat(document.getElementById("tor").value);
+
+    let trB = parseFloat(document.getElementById("trB").value);
+    let hrsB = parseFloat(document.getElementById("hrsB").value);
+    let torB = parseFloat(document.getElementById("torB").value);
+
+    let trC = parseFloat(document.getElementById("trC").value);
+    let hrsC = parseFloat(document.getElementById("hrsC").value);
+    let torC = parseFloat(document.getElementById("torC").value);
+
+    // Validación
+    if (!validar(tra) || !validar(hrs) || !validar(tor) ||
+        !validar(trB) || !validar(hrsB) || !validar(torB) ||
+        !validar(trC) || !validar(hrsC) || !validar(torC)) {
+        alert("Todos los valores deben ser números positivos");
+        return;
+    }
+
+    let FPA = tor / (tra * hrs);
+    let FPB = torB / (trB * hrsB);
+    let FPC = torC / (trC * hrsC);
+
+    let resultado = `
+    Línea A: ${FPA.toFixed(2)} tornillos/hr<br>
+    Línea B: ${FPB.toFixed(2)} tornillos/hr<br>
+    Línea C: ${FPC.toFixed(2)} tornillos/hr<br><br>
+    `;
+
+    if (FPA >= FPB && FPA >= FPC) {
+        resultado += "La línea más eficiente es A";
+    } else if (FPB >= FPA && FPB >= FPC) {
+        resultado += "La línea más eficiente es B";
+    } else {
+        resultado += "La línea más eficiente es C";
+    }
+
+    document.getElementById("resultado").innerHTML = resultado;
+}
+</script>
+
+</body>
+</html>
